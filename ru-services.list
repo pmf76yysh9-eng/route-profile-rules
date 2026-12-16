@@ -129,6 +129,7 @@ DOMAIN-SUFFIX,albank.ru
 DOMAIN-SUFFIX,alefbank.com
 DOMAIN-SUFFIX,alfa.me
 DOMAIN-SUFFIX,alfabank.ru
+DOMAIN-SUFFIX,alfabank.sale
 DOMAIN-SUFFIX,alfabank.st
 DOMAIN-SUFFIX,alfadirect.ru
 DOMAIN-SUFFIX,algoritmika.org
@@ -560,6 +561,9 @@ DOMAIN-SUFFIX,eapteka.ru
 DOMAIN-SUFFIX,ebs.ru
 DOMAIN-SUFFIX,edadeal.ru
 DOMAIN-SUFFIX,edge.geo.kaspersky.com
+DOMAIN-SUFFIX,edna.id
+DOMAIN-SUFFIX,edna.io
+DOMAIN-SUFFIX,edna.ru
 DOMAIN-SUFFIX,edu-74.ru
 DOMAIN-SUFFIX,edu.ru
 DOMAIN-SUFFIX,edu.tinkoff.ru
@@ -1874,6 +1878,7 @@ DOMAIN-SUFFIX,t-investlab.ru
 DOMAIN-SUFFIX,t-j.ru
 DOMAIN-SUFFIX,t-ofp.ru
 DOMAIN-SUFFIX,t-pulse.ru
+DOMAIN-SUFFIX,t-static-wv.ru
 DOMAIN-SUFFIX,t-static.ru
 DOMAIN-SUFFIX,t-stekovka.ru
 DOMAIN-SUFFIX,t-tech.dev
@@ -1909,6 +1914,7 @@ DOMAIN-SUFFIX,taxiguru.org
 DOMAIN-SUFFIX,taxitax.org
 DOMAIN-SUFFIX,taxsee.com
 DOMAIN-SUFFIX,tb-esim.ru
+DOMAIN-SUFFIX,tb.ru
 DOMAIN-SUFFIX,tbank-online.com
 DOMAIN-SUFFIX,tbank.ru
 DOMAIN-SUFFIX,tconf.ru
@@ -1936,6 +1942,7 @@ DOMAIN-SUFFIX,time-messenger.ru
 DOMAIN-SUFFIX,timerbank.ru
 DOMAIN-SUFFIX,timeweb.cloud
 DOMAIN-SUFFIX,timeweb.com
+DOMAIN-SUFFIX,timeweb.org
 DOMAIN-SUFFIX,timeweb.tech
 DOMAIN-SUFFIX,timewebcloud.kz
 DOMAIN-SUFFIX,tinkoff-edu.ru
@@ -1994,6 +2001,9 @@ DOMAIN-SUFFIX,tver.ru
 DOMAIN-SUFFIX,tverreg.ru
 DOMAIN-SUFFIX,tvigle.ru
 DOMAIN-SUFFIX,tvoyodbo.online
+DOMAIN-SUFFIX,tw1.ru
+DOMAIN-SUFFIX,tw1.su
+DOMAIN-SUFFIX,twc1.net
 DOMAIN-SUFFIX,twcstorage.ru
 DOMAIN-SUFFIX,tyumen-city.ru
 DOMAIN-SUFFIX,tyumen.ru
@@ -2194,6 +2204,7 @@ DOMAIN-SUFFIX,wbtek.ru
 DOMAIN-SUFFIX,wbwh.ru
 DOMAIN-SUFFIX,wbwh.tech
 DOMAIN-SUFFIX,web-analytics.wildberries.ru
+DOMAIN-SUFFIX,webtm.ru
 DOMAIN-SUFFIX,webtypikon.ru
 DOMAIN-SUFFIX,webvisor.com
 DOMAIN-SUFFIX,webvisor.org
