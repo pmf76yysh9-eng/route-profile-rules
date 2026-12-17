@@ -1,6 +1,7 @@
 # Russian service domains for Shadowrocket
 # Source: https://github.com/lib4u/amnezia-tunneling-ru/blob/main/amnezia.json
 # Generated from the public domain list; private and reverse DNS zones excluded.
+DOMAIN-SUFFIX,1440.space
 DOMAIN-SUFFIX,1917live.red
 DOMAIN-SUFFIX,1c-bitrix.ru
 DOMAIN-SUFFIX,1l-hit.mail.ru
@@ -822,6 +823,7 @@ DOMAIN-SUFFIX,iguides.ru
 DOMAIN-SUFFIX,ilovesakura.ru
 DOMAIN-SUFFIX,iltumen.ru
 DOMAIN-SUFFIX,imgsmail.ru
+DOMAIN-SUFFIX,imob.is
 DOMAIN-SUFFIX,in-bank.ru
 DOMAIN-SUFFIX,inbox.ru
 DOMAIN-SUFFIX,informer.yandex.ru
