@@ -3,6 +3,7 @@
 import argparse
 import ipaddress
 import re
+import socket
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
@@ -24,6 +25,52 @@ SOURCES = (
     (f"{NETWORKS}/meta_ips.list", 40),
 )
 LABEL = re.compile(r"[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?")
+
+# Keep unrelated hosts (including bank chat gateways) on the default route.
+REPLACEMENTS = {
+    "DOMAIN-KEYWORD,threads": ("DOMAIN-SUFFIX,threads.com", "DOMAIN-SUFFIX,threads.net"),
+    "DOMAIN-KEYWORD,4pda": ("DOMAIN-SUFFIX,4pda.to",),
+    "DOMAIN-SUFFIX,cloudflare.com": ("DOMAIN,challenges.cloudflare.com",),
+}
+DIRECT_SUFFIXES = (
+    "ru", "su", "xn--p1ai", "xn--p1acf",
+    "ipinfo.io", "browserleaks.com", "maxmind.com", "speedtest.net", "cloudflare.com",
+)
+CHECK_HOSTS = (
+    "seasonvar.ru", "novayagazeta.ru", "grani.ru", "speedtest.net", "www.speedtest.net",
+    "ipinfo.io", "api.ipinfo.io", "browserleaks.com", "maxmind.com", "www.maxmind.com",
+    "cloudflare.com", "www.cloudflare.com", "speed.cloudflare.com",
+)
+EXCLUDED_NETWORKS = {
+    # Known answers can differ from DNS at the build location.
+    "178.210.92.164/32", "104.20.18.89/32", "172.66.154.69/32",
+    "91.198.166.23/32", "89.124.99.46/32", "185.154.14.179/32",
+    "46.30.41.42/32", "195.63.143.40/32",
+    "151.101.130.219/32", "151.101.194.219/32", "151.101.2.219/32", "151.101.66.219/32",
+    # Keep the more specific Telegram networks from the other feed.
+    "91.108.0.0/16",
+}
+
+
+def host_networks(host):
+    try:
+        answers = socket.getaddrinfo(host, 443, type=socket.SOCK_STREAM)
+    except socket.gaierror:
+        print(f"DNS unavailable for {host}, retaining known exclusions")
+        return set()
+    return {str(ipaddress.ip_network(answer[4][0])) for answer in answers}
+
+
+def routing_rules(rules, excluded):
+    for rule in rules:
+        for candidate in REPLACEMENTS.get(rule, (rule,)):
+            kind, value, *_ = candidate.split(",")
+            if kind in {"DOMAIN", "DOMAIN-SUFFIX"} and candidate != "DOMAIN,challenges.cloudflare.com":
+                if any(value == suffix or value.endswith("." + suffix) for suffix in DIRECT_SUFFIXES):
+                    continue
+            if kind in {"IP-CIDR", "IP-CIDR6"} and value in excluded:
+                continue
+            yield candidate
 
 
 def normalize(line):
@@ -83,6 +130,8 @@ def build():
     with ThreadPoolExecutor(max_workers=4) as pool:
         for rules in pool.map(fetch, SOURCES):
             combined.update(rules)
+        excluded = EXCLUDED_NETWORKS.union(*pool.map(host_networks, CHECK_HOSTS))
+    combined = dict.fromkeys(routing_rules(combined, excluded))
     if not 300 <= len(combined) <= 10000:
         raise ValueError("Unexpected combined list size")
     return list(combined)
