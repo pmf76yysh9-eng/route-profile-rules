@@ -1,0 +1,45 @@
+name: Refresh Loon rules
+
+on:
+  schedule:
+    # Only the date check runs daily. Downloads are due eight days after success.
+    - cron: "37 4 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/loon.yml"
+      - "scripts/update_loon.py"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: loon-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Check date and build subscription
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then
+            python3 scripts/update_loon.py --force
+          else
+            python3 scripts/update_loon.py
+          fi
+      - name: Publish validated rules
+        run: |
+          git add -- Loon.list
+          if git diff --cached --quiet; then
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Refresh Loon subscription"
+          git push origin HEAD:main
